@@ -11,12 +11,13 @@ var http = require('http'),
     allowedOriginalHeaders = new RegExp('^' + require('./allowedOriginalHeaders.json').join('|'), 'i'),
     bannedUrls = new RegExp(require('./bannedUrls.json').join('|'), 'i'),
     requestOptions = {
-        encoding: null,
-        rejectUnauthorized: false,
-        headers: {
-            'accept-encoding': 'identity'
-        }
-    };
+    encoding: null,
+    rejectUnauthorized: false,
+    headers: {
+        'accept-encoding': 'identity',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36'
+    }
+};
 
 var server = http.createServer(function (req, res) {
     var d = domain.create();
