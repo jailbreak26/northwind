@@ -5,7 +5,6 @@ var http = require('http'),
     fs = require('fs'),
     domain = require('domain'),
     index = require('zlib').gzipSync(fs.readFileSync('index.html')),
-    favicon = require('zlib').gzipSync(fs.readFileSync('favicon.ico')),
     crossdomainXML = require('zlib').gzipSync(fs.readFileSync('crossdomain.xml')),
     port = process.env.PORT || 1337,
     allowedOriginalHeaders = new RegExp('^' + require('./allowedOriginalHeaders.json').join('|'), 'i'),
@@ -46,14 +45,6 @@ var handler = function handler(req, res) {
             res.setHeader('content-encoding', 'gzip');
             res.writeHead(200);
             res.write(index);
-            res.end();
-            break;
-
-        case "/favicon.ico":
-            res.setHeader('content-encoding', 'gzip');
-            res.setHeader('content-type', 'image/x-icon');
-            res.writeHead(200);
-            res.write(favicon);
             res.end();
             break;
 
