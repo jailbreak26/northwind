@@ -1,11 +1,13 @@
 [
-	"Date",
-	"Last-Modified",
-	"Expires",
-	"Cache-Control",
-	"Pragma",
-	"Content-Length",
-	"Content-Type",
-	"Access-Control-Allow",
-	"Access-Control-Allow-Origin"
+    "Date",
+    "Last-Modified",
+    "Expires",
+    "Cache-Control",
+    "Pragma",
+    "Content-Length",
+    "Content-Type",
+    "Accept-Ranges",
+    "Content-Range",
+    "Access-Control-Allow",
+    "Access-Control-Allow-Origin"
 ]
