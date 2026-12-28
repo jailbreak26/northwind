@@ -37,7 +37,13 @@ var server = http.createServer(function (req, res) {
 }).listen(port);
 
 var handler = function handler(req, res) {
-    switch (req.url) {
+        switch (req.url) {
+
+        case "/ads.txt":
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.writeHead(200);
+            res.end(fs.readFileSync('ads.txt', 'utf8'));
+            break;
 
         case "/":
         case "/index.html":
